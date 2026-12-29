@@ -2,7 +2,7 @@
 
     content/home.md       -> index.html (bio, links, optional updates) and, if it has a
                              `# Projects` section, projects.html
-    content/resume.md     -> resume.html (only if the file exists)
+    content/leadership.md and content/experience.md -> their respective activity pages
     content/blog/*.md     -> blog/<name>.html (linked as blog/<name>) and the list on blog/index.html
                              (the blog tab appears once there is a published post)
 
@@ -29,7 +29,7 @@ NAME = "Sarah Kim"                                     # top bar, page titles, b
 SITE = "https://eddykang.com/sarahkim/"                # public address, used for canonical links
 DESCRIPTION = "Sarah Kim's personal website."          # search-result snippet for the homepage
 FAVICON = "✨"                                          # emoji shown in the browser tab
-PHOTO = "images/photo.jpg"                             # homepage photo; a placeholder is shown until it exists
+PHOTO = "images/photo.jpg"                             # homepage photo; a monogram reserves the portrait space until it exists
 
 # Free visitor analytics from GoatCounter (https://www.goatcounter.com).
 # Set to the site code you registered there; "" turns analytics off.
@@ -116,7 +116,7 @@ def topbar(current="", root=""):
         for name, href in NAV
     )
     return (f'      <header class="topbar">\n        <a class="topbar-name" href="{root or "./"}">{NAME}</a>\n'
-            f'        <nav class="topbar-nav">\n{tabs}        </nav>\n      </header>\n')
+            f'        <nav class="topbar-nav" aria-label="Main navigation">\n{tabs}        </nav>\n      </header>\n')
 
 
 def page(file, content, title="", description="", current="", head=""):
@@ -195,21 +195,16 @@ def build_home(home):
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
 
-    bio = ""
-    for para in home["Bio"].split("\n\n"):
-        lines = inline(para).split("\n")
-        bio += "          <p>\n" + "".join(f"            {l.strip()}\n" for l in lines) + "          </p>\n"
-
+    opening, _, story = home["Bio"].partition("\n\n")
     items = [inline(item) for item in bullets(home["Links"])]
-    links = "".join(f"            {link}{' &nbsp;/&nbsp;' if i < len(items) - 1 else ''}\n" for i, link in enumerate(items))
-
-    photo = PHOTO if (ROOT / PHOTO).exists() else "images/placeholder.svg"
+    links = f'<div class="bio-links">{"".join(items)}</div>' if items else ""
+    portrait = '<img src="images/monogram.svg" alt="">'
+    if (ROOT / PHOTO).is_file():
+        portrait = f'<img src="{html.escape(PHOTO)}" alt="{html.escape(NAME)}">'
     content = (
         '      <header class="bio">\n        <div class="bio-text">\n'
-        f'{bio}          <p class="bio-links">\n{links}          </p>\n        </div>\n'
-        '        <div class="bio-photo">\n'
-        f'          <a href="{photo}"><img src="{photo}" alt="{html.escape(NAME)}"></a>\n'
-        "        </div>\n      </header>\n\n"
+        f'          <h1>{inline(opening)}</h1>\n{markdown.markdown(story)}\n{links}\n        </div>\n'
+        f'        <div class="bio-photo">{portrait}</div>\n      </header>\n\n'
     )
 
     # optional `# Updates`: `- Month Year: what happened` lines
@@ -237,36 +232,32 @@ def build_projects(home):
     page("projects.html", content, "Projects", f"Projects by {NAME}.", "projects")
 
 
-# ---------- resume ----------
+ACTIVITY_PAGES = ("Leadership", "Experience")
 
-def build_resume(text):
-    """content/resume.md -> resume.html: `# Section`, then `## Title | Dates` entries (see the note in that file)."""
-    intro, _, rest = ("\n" + text).partition("\n# ")
-    out = (f'      <section class="section-header resume-intro">\n'
-           f'        {markdown.markdown(intro.strip())}\n      </section>\n\n') if intro.strip() else ""
 
-    for name, body in sections("# " + rest, "# ").items() if rest else []:
-        preamble, _, entries = ("\n" + body).partition("\n## ")
-        out += f'      <section class="section-header resume-section">\n        <h2>{inline(name)}</h2>\n'
-        if preamble.strip():
-            out += f'        <div class="resume-text">{markdown.markdown(preamble.strip())}</div>\n'
-        for title, entry in (sections("## " + entries, "## ").items() if entries else []):
-            what, _, when = title.partition("|")
-            out += ('        <div class="resume-entry">\n'
-                    '          <div class="resume-head">'
-                    f'<span class="resume-title">{inline(what)}</span>'
-                    + (f'<span class="resume-when">{inline(when)}</span>' if when.strip() else "")
-                    + "</div>\n")
-            if entry.strip():
-                # the first line (role or degree) is its own paragraph, shown in italics
-                first, _, more = entry.strip().partition("\n")
-                body_md = first + ("\n\n" + more.strip("\n") if more.strip() else "")
-                body_md = re.sub(r"^([^-\n].*)\n(?=- )", r"\1\n\n", body_md, flags=re.M)
-                out += f'          <div class="resume-body">{markdown.markdown(body_md)}</div>\n'
-            out += "        </div>\n"
-        out += "      </section>\n\n"
-
-    page("resume.html", out, "Resume", f"Resume of {NAME}.", "resume")
+def build_activity(label):
+    slug = label.lower()
+    text = strip_comments(read(CONTENT / f"{slug}.md")).strip()
+    intro, _, groups = text.partition("\n# ")
+    title, _, summary = intro.partition("\n")
+    out = (f'<header class="activity-intro"><h1>{inline(title)}</h1>\n'
+           f'{markdown.markdown(summary.strip())}</header>\n')
+    entries = ""
+    for group, body in sections("# " + groups, "# ").items():
+        roles = sections(body, "## ")
+        if not roles:
+            continue
+        entries += f'<section class="activity-group"><h2>{inline(group)}</h2>\n'
+        for heading, detail in roles.items():
+            role, _, dates = heading.partition("|")
+            setting, _, reflection = detail.partition("\n")
+            when = f'<span class="activity-dates">{inline(dates)}</span>' if dates.strip() else ""
+            entries += (f'<article><div class="activity-head"><h3>{inline(role)}</h3>{when}</div>\n'
+                        f'<p class="activity-setting">{inline(setting)}</p>\n'
+                        f'{markdown.markdown(reflection.strip())}</article>\n')
+        entries += '</section>\n'
+    out += entries or '<p class="activity-empty">No entries published yet.</p>'
+    page(f"{slug}.html", f'<div class="activity">{out}</div>', label, current=label)
 
 
 # ---------- blog ----------
@@ -337,26 +328,22 @@ if __name__ == "__main__":
     shutil.copytree(ROOT / "images", OUT / "images")
 
     home = sections(strip_comments(read(CONTENT / "home.md")), "# ")
-    resume = CONTENT / "resume.md"
-    resume = strip_comments(read(resume)) if resume.exists() else ""
     posts = sorted(
         (parse_post(p) for p in (CONTENT / "blog").glob("*.md") if not p.name.startswith("_")),
         key=lambda p: p["date"], reverse=True,
     )
 
-    # tabs only for pages that have something on them (links leave off ".html": GitHub Pages adds it)
+    NAV.extend((label, f"{label.lower()}.html") for label in ACTIVITY_PAGES)
     if home.get("Projects"):
         NAV.append(("projects", "projects"))
-    if resume.strip():
-        NAV.append(("resume", "resume"))
     if posts:
         NAV.append(("blog", "blog/"))
 
     build_home(home)
     if home.get("Projects"):
         build_projects(home)
-    if resume.strip():
-        build_resume(resume)
+    for label in ACTIVITY_PAGES:
+        build_activity(label)
     if posts:
         build_blog(posts)
     print(f"Built site in {OUT}")

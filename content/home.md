@@ -1,37 +1,18 @@
-<!--
-How this page works (notes like this one are never shown on the site):
-- `# Bio` and `# Links` are required. Blank lines separate paragraphs.
-- `# Updates` is optional: `- Month Year: what happened` lines, shown under the bio.
-- `# Projects` is optional: each `## Title` becomes a card on the projects tab, with any of these lines:
-    - Image: images/file.jpg        (a square picture; a placeholder is used without one)
-    - Hover: images/file.mp4        (shown when the mouse is over the card)
-    - Authors: Sarah Kim, Someone Else
-    - Venue: Where it was shown, 2026
-    - Links: [website](https://...), [pdf](images/file.pdf)
-    - Description: One or two sentences.
-  The tab appears once there is at least one project.
-- Markdown links and **bold** work everywhere.
--->
-
 # Bio
 
-Hi, I'm Sarah Kim. This is placeholder text: replace it with a few sentences about yourself.
+I'm Sarah Kim, a senior pre-PA student at the University of Oklahoma.
 
-A second paragraph can go here.
+<!-- Replace this draft with one experience in Sarah's own words before publishing:
+At [setting], I [what I did or observed]. What stayed with me was [one detail].
+-->
 
 # Links
 
-- [email](mailto:you@example.com)
-- [linkedin](https://www.linkedin.com/)
-- [instagram](https://www.instagram.com/)
+- [OU club leadership](leadership.html)
+- [Clinical & pharmacy work](experience.html)
 
-# Updates
-
-- Dec 2026: Launched this website.
-
-# Projects
-
-## Example project
-- Venue: Where it was shown, 2026
-- Links: [website](https://example.com)
-- Description: One or two sentences about the project.
+<!-- Add Email me only with Sarah's confirmed address. A genuine résumé PDF may
+be added here as a secondary link once the file is in images/.
+- [Email me](mailto:[confirmed address])
+- [Download my résumé]([path to confirmed PDF])
+-->
