@@ -226,11 +226,10 @@ def build_projects(home):
     page("projects.html", content, "Projects", f"Projects by {NAME}.", "projects")
 
 
-ACTIVITY_PAGES = ("Leadership", "Experience")
+ACTIVITY_PAGES = {"Leadership": "leadership", "Medical experience": "experience"}  # tab name -> content file and address
 
 
-def build_activity(label):
-    slug = label.lower()
+def build_activity(label, slug):
     text = strip_comments(read(CONTENT / f"{slug}.md")).strip()
     intro, _, groups = text.partition("\n# ")
     title, _, summary = intro.partition("\n")
@@ -327,7 +326,7 @@ if __name__ == "__main__":
         key=lambda p: p["date"], reverse=True,
     )
 
-    NAV.extend((label, label.lower()) for label in ACTIVITY_PAGES)
+    NAV.extend(ACTIVITY_PAGES.items())
     if home.get("Projects"):
         NAV.append(("projects", "projects"))
     if posts:
@@ -336,8 +335,8 @@ if __name__ == "__main__":
     build_home(home)
     if home.get("Projects"):
         build_projects(home)
-    for label in ACTIVITY_PAGES:
-        build_activity(label)
+    for label, slug in ACTIVITY_PAGES.items():
+        build_activity(label, slug)
     if posts:
         build_blog(posts)
     print(f"Built site in {OUT}")
