@@ -333,7 +333,7 @@ if __name__ == "__main__":
         key=lambda p: p["date"], reverse=True,
     )
 
-    NAV.extend((label, f"{label.lower()}.html") for label in ACTIVITY_PAGES)
+    NAV.extend((label, label.lower()) for label in ACTIVITY_PAGES)
     if home.get("Projects"):
         NAV.append(("projects", "projects"))
     if posts:

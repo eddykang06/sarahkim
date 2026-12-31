@@ -8,8 +8,8 @@ At [setting], I [what I did or observed]. What stayed with me was [one detail].
 
 # Links
 
-- [OU club leadership](leadership.html)
-- [Clinical & pharmacy work](experience.html)
+- [OU club leadership](leadership)
+- [Clinical & pharmacy work](experience)
 
 <!-- Add Email me only with Sarah's confirmed address. A genuine résumé PDF may
 be added here as a secondary link once the file is in images/.
