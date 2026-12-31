@@ -28,7 +28,6 @@ OUT = ROOT / "_site"
 NAME = "Sarah Kim"                                     # top bar, page titles, bolded in project author lists
 SITE = "https://eddykang.com/sarahkim/"                # public address, used for canonical links
 DESCRIPTION = "Sarah Kim's personal website."          # search-result snippet for the homepage
-FAVICON = "✨"                                          # emoji shown in the browser tab
 PHOTO = "images/photo.jpg"                             # homepage photo; a monogram reserves the portrait space until it exists
 
 # Free visitor analytics from GoatCounter (https://www.goatcounter.com).
@@ -100,11 +99,6 @@ def analytics():
 """
 
 
-def favicon():
-    svg = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{FAVICON}</text></svg>"
-    return f'    <link rel="icon" href="data:image/svg+xml,{svg}">\n'
-
-
 NAV = []  # filled in by the build: (tab name, link), only for pages that exist
 
 
@@ -128,7 +122,7 @@ def page(file, content, title="", description="", current="", head=""):
     for key, value in {
         "title": html.escape(full_title), "name": html.escape(NAME),
         "description": html.escape(description or DESCRIPTION), "canonical": SITE + path,
-        "root": root, "favicon": favicon(), "head": head, "analytics": analytics(),
+        "root": root, "head": head, "analytics": analytics(),
         "nav": topbar(current, root), "content": content,
     }.items():
         out = out.replace("{{" + key + "}}", value)
