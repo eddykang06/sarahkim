@@ -1,27 +1,26 @@
-Clinical & pharmacy work
+Medical experience
 
-Direct patient care, clinical observation and work in pharmacy settings.
+Clinical and pharmacy work and hospital volunteering.
 
-<!-- Publish each confirmed entry under its own heading. Use Sarah's words and
-keep patient-identifying details out. Include hours only if verified.
-# Direct patient care
+# Clinical work
 
-## [Role] | [Dates]
-[Clinical setting]
-
-[What I did myself.]
-
-# Shadowing
-
-## [Professional shadowed] | [Dates]
-[Shadowing setting]
-
-[What I observed, rather than performed.]
+## Clinical Assistant, Triage | October 2024 – Current
+Manos Juntas Clinic, Oklahoma City, OK
 
 # Pharmacy work
 
-## [Role] | [Dates]
-[Pharmacy setting]
+## Pharmacy Technician | June 2025 – Current
+Walmart Pharmacy, Moore, OK
 
-[One contribution or reflection.]
--->
+# Hospital volunteering
+
+## Volunteer, Medical & Surgery Waiting Unit | June 2025 – August 2025
+St. John Medical Center, Tulsa, OK
+
+## Volunteer | June 2024 – August 2024
+St. Francis Hospital South, Tulsa, OK
+
+# Other work
+
+## Preschool Teacher's Assistant, Early Childhood | August 2023 – May 2024
+Institute of Child Development, Norman, OK
