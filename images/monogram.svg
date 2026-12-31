@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="paper" x2="0.9" y2="1"><stop stop-color="#fbf4e8"/><stop offset="1" stop-color="#f0e4da"/></linearGradient>
+    <linearGradient id="pastel" x2="0.9" y2="1"><stop stop-color="#eaf2fb"/><stop offset="1" stop-color="#fbe9f0"/></linearGradient>
   </defs>
-  <circle cx="128" cy="128" r="127" fill="url(#paper)" stroke="#eadbca"/>
-  <circle cx="128" cy="128" r="116" fill="none" stroke="#cdb99f" stroke-width="0.8"/>
-  <g fill="none" stroke="#8a7961" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="128" cy="128" r="127" fill="url(#pastel)" stroke="#dde6f2"/>
+  <circle cx="128" cy="128" r="116" fill="none" stroke="#c6d6ec" stroke-width="0.8"/>
+  <g fill="none" stroke="#d08ca6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M97 188q32 2 60-30M109 188q-11-1-14-13 12 2 14 13Zm12-3q-12-4-13-18 12 6 13 18Zm12-7q-8-6-6-19 9 8 6 19Zm-11 7q9-8 21-5-7 9-21 5Zm15-9q7-10 20-11-5 10-20 11Z"/>
   </g>
-  <text x="126" y="145" text-anchor="middle" font-family="system-ui,sans-serif" font-size="74" font-weight="400" letter-spacing="-5" fill="#624e43">SK</text>
+  <text x="126" y="145" text-anchor="middle" font-family="system-ui,sans-serif" font-size="74" font-weight="400" letter-spacing="-5" fill="#2c3a5a">SK</text>
 </svg>
