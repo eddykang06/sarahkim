@@ -17,10 +17,12 @@
                               sidebar TOC, eq numbers, hover # anchors, Copy
                               buttons, and code comments. Never use for main
                               content or paper metadata.
-     --accent        #1772d0  Clickable links & active navigation ONLY. Never
+     --accent        #2f62a8  Clickable links & active navigation ONLY. Never
                               use for non-clickable elements or code keywords.
-     --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
+     --accent-hover  #b04a6f  Hover/focus state for links & interactive chrome.
      --highlight-bg  #ffffd0  Highlighted paper rows & :target jump highlights.
+     --ink           #1d2b4a  Navy for the site name, page titles and section
+                              headings (Soft wash block at the end).
      (Homepage-only accents: award badges #d40000 / #c64848, Miscellanea boxes.)
 
    Typography:
@@ -68,8 +70,8 @@
   --border: #e4e4e0;
   --text: #000000;
   --text-muted: #555555;
-  --accent: #1772d0;
-  --accent-hover: #f09228;
+  --accent: #2f62a8;
+  --accent-hover: #b04a6f;
   --highlight-bg: #ffffd0;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --text-scale: 1.1;  /* one knob for every text size on the site: 1 = the template's sizes (14px body) */
@@ -317,7 +319,7 @@ h2 {
 /* TL;DR panel at the top of the abstract dropdown (`- TLDR:` in content/home.md). */
 .tldr {
   padding: 12px 15px;
-  background: rgba(23, 114, 208, 0.07);  /* faint tint of --accent, so the band doesn't blend into the white page */
+  background: rgba(47, 98, 168, 0.07);  /* faint tint of --accent, so the band doesn't blend into the white page */
 }
 
 .tldr-label {
@@ -496,3 +498,25 @@ h2 {
   .activity { padding: 30px 0; }
   .activity-head { flex-direction: column; gap: 2px; }
 }
+
+/* Soft wash: pastel blue and pink light behind the top of each page, navy headings. */
+:root { --ink: #1d2b4a; }
+body {
+  background:
+    radial-gradient(ellipse 62% 400px at 6% -60px, #dfeaf8, transparent 72%),
+    radial-gradient(ellipse 56% 380px at 98% -20px, #f8e1ea, transparent 72%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+.topbar { border-bottom-color: rgba(47, 98, 168, .14); }
+.topbar-name { color: var(--ink); }
+.topbar-nav a[aria-current] {
+  color: var(--ink);
+  box-shadow: none;
+  background: linear-gradient(90deg, #a9c6ea, #eab1c4) 0 100% / 100% 2px no-repeat;
+}
+.bio h1, .activity h1, .activity-group h2 { color: var(--ink); }
+.bio-links a { text-decoration-color: #e8b4c6; }
+.bio-photo img { border: 6px solid #fff; box-shadow: 0 14px 36px rgba(47, 78, 128, .14); }
+.activity-group, .activity-empty { border-top-color: #e6ecf4; }
+.activity-group article { padding-left: 14px; border-left: 2px solid #d6e5f6; }
